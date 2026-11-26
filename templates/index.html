@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Aplikasi Input Nama</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <form method="POST">
+        <input type="text" name="nama" placeholder="Masukkan nama">
+        <button type="submit">Kirim</button>
+    </form>
+
+    {% if nama %}
+        <p>Halo, {{ nama }}!</p>
+    {% endif %}
+</body>
+</html>
