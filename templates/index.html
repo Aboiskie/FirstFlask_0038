@@ -1,17 +1,32 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Aplikasi Input Nama</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
-    <form method="POST">
-        <input type="text" name="nama" placeholder="Masukkan nama">
-        <button type="submit">Kirim</button>
-    </form>
+    <main class="card">
+        {% if nama %}
+            <p class="sapaan" aria-live="polite">Halo, {{ nama }}.</p>
+            <p class="sub">Senang bertemu denganmu. Mau coba nama lain?</p>
+        {% else %}
+            <h1>Siapa namamu?</h1>
+            <p class="sub">Ketik namamu, lalu kami akan menyapamu.</p>
+        {% endif %}
 
-    {% if nama %}
-        <p>Halo, {{ nama }}!</p>
-    {% endif %}
+        <form method="POST">
+            <label for="nama">Nama</label>
+            <div class="baris">
+                <input type="text" id="nama" name="nama" placeholder="Contoh: Budi Santoso"
+                       value="{{ nama }}" autocomplete="name" required autofocus>
+                <button type="submit">Sapa saya</button>
+            </div>
+        </form>
+    </main>
 </body>
 </html>
